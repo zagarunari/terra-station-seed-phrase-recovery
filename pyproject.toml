@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terra-station-seed-phrase-recovery"
+version = "1.0.0"
+description = "Offline BIP39 format validation and batch scanning toolkit for Terra Station recovery phrases and wallet backups."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["terra station seed phrase", "terra station wallet recovery", "terra station recovery phrase"]
+
+[project.scripts]
+terra-station-seed = "terrastation.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
