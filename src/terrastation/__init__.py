@@ -5,3 +5,10 @@ from .recovery import (
     ScanReport,
     derive_fingerprint,
     normalize_phrase,
+    scan_phrases,
+    validate_phrase,
+)
+
+__all__ = [
+    "RecoveryCandidate",
+    "ScanReport",
