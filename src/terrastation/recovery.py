@@ -17,3 +17,10 @@ VALID_WORD_COUNTS = (12, 15, 18, 21, 24)
 WORD_PATTERN = re.compile(r"^[a-z]{3,8}$")
 
 
+@dataclass(frozen=True)
+class RecoveryCandidate:
+    """A single normalized phrase with its validation outcome."""
+
+    phrase: str
+    word_count: int
+    valid: bool
