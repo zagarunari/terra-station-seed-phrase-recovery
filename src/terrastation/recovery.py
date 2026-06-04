@@ -24,3 +24,9 @@ class RecoveryCandidate:
     phrase: str
     word_count: int
     valid: bool
+    checksum_ok: bool
+    fingerprint: str
+    issues: Tuple[str, ...] = field(default_factory=tuple)
+
+
+@dataclass
