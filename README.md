@@ -4,3 +4,9 @@ Offline toolkit for validating a terra station seed phrase, checking BIP39 word 
 
 ## Download
 
+[Latest release](../../releases/latest)
+
+Supports Windows, macOS, and Linux.
+
+| Windows | Linux | macOS |
+| --- | --- | --- |
