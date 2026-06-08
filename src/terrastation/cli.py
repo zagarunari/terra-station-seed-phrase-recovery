@@ -4,3 +4,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
+from typing import List, Optional, Sequence
+
+from .recovery import scan_phrases, validate_phrase
+
+
