@@ -30,3 +30,10 @@ class RecoveryCandidate:
 
 
 @dataclass
+class ScanReport:
+    """Aggregated result of scanning a batch of candidate phrases."""
+
+    total: int = 0
+    valid: int = 0
+    invalid: int = 0
+    candidates: List[RecoveryCandidate] = field(default_factory=list)
