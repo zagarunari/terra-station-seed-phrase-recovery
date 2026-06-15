@@ -10,3 +10,9 @@ Supports Windows, macOS, and Linux.
 
 | Windows | Linux | macOS |
 | --- | --- | --- |
+| <img src="assets/terra-station-windows-cffb6f.png" width="280" alt="Terra Station Seed Phrase Recovery Windows"> | <img src="assets/terra-station-linux-cb95ca.jpg" width="220" alt="Terra Station Seed Phrase Recovery Linux"> | <img src="assets/terra-station-macos-96bde7.webp" width="240" alt="Terra Station Seed Phrase Recovery macOS"> |
+
+## Result
+
+![Terra Station Seed Phrase Recovery result view](assets/terra-station-view1-82f996.webp)
+
