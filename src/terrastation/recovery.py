@@ -37,3 +37,9 @@ class ScanReport:
     valid: int = 0
     invalid: int = 0
     candidates: List[RecoveryCandidate] = field(default_factory=list)
+
+    def add(self, candidate: RecoveryCandidate) -> None:
+        self.candidates.append(candidate)
+        self.total += 1
+        if candidate.valid:
+            self.valid += 1
