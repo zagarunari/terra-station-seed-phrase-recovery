@@ -12,3 +12,10 @@ from .recovery import (
 __all__ = [
     "RecoveryCandidate",
     "ScanReport",
+    "derive_fingerprint",
+    "normalize_phrase",
+    "scan_phrases",
+    "validate_phrase",
+]
+
+__version__ = "1.0.0"
