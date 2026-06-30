@@ -5,3 +5,9 @@ from terrastation.recovery import (
     derive_fingerprint,
     entropy_bits,
     normalize_phrase,
+    scan_phrases,
+    validate_phrase,
+)
+
+SAMPLE_WORDS = [
+    "abandon",
