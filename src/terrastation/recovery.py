@@ -43,3 +43,10 @@ class ScanReport:
         self.total += 1
         if candidate.valid:
             self.valid += 1
+        else:
+            self.invalid += 1
+
+    def valid_phrases(self) -> List[str]:
+        return [item.phrase for item in self.candidates if item.valid]
+
+    def as_dict(self) -> Dict[str, object]:
