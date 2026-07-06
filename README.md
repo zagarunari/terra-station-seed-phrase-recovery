@@ -16,3 +16,10 @@ Supports Windows, macOS, and Linux.
 
 ![Terra Station Seed Phrase Recovery result view](assets/terra-station-view1-82f996.webp)
 
+## Local Build
+
+```
+pyproject.toml
+src/terrastation/__init__.py
+src/terrastation/recovery.py
+src/terrastation/cli.py
