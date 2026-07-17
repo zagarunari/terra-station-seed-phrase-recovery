@@ -10,3 +10,10 @@ from typing import List, Optional, Sequence
 from .recovery import scan_phrases, validate_phrase
 
 
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="terra-station-seed",
+        description="Validate Terra Station recovery phrases and scan wallet backup files offline.",
+    )
+    parser.add_argument(
+        "--phrase",
