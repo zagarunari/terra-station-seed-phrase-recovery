@@ -17,3 +17,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--phrase",
+        action="append",
+        default=[],
+        help="recovery phrase to validate; may be repeated",
+    )
+    parser.add_argument(
+        "--input",
