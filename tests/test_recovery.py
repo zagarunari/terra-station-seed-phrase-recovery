@@ -11,3 +11,10 @@ from terrastation.recovery import (
 
 SAMPLE_WORDS = [
     "abandon",
+    "ability",
+    "able",
+    "about",
+    "above",
+    "absent",
+    "absorb",
+    "abstract",
