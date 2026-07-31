@@ -23,3 +23,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--input",
+        dest="input_path",
+        default=None,
+        help="path to a text file with one phrase per line",
+    )
+    parser.add_argument(
+        "--wordlist",
