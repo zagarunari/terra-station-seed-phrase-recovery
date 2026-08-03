@@ -29,3 +29,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--wordlist",
+        dest="wordlist_path",
+        default=None,
+        help="path to a BIP39 wordlist for full membership and checksum checks",
+    )
+    parser.add_argument(
+        "--json",
