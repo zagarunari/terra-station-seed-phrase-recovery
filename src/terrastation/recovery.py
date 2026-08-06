@@ -50,3 +50,9 @@ class ScanReport:
         return [item.phrase for item in self.candidates if item.valid]
 
     def as_dict(self) -> Dict[str, object]:
+        return {
+            "total": self.total,
+            "valid": self.valid,
+            "invalid": self.invalid,
+            "candidates": [
+                {
