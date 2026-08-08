@@ -35,3 +35,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--json",
+        action="store_true",
+        help="emit the scan report as JSON",
+    )
+    return parser
+
+
+def load_lines(path: str) -> List[str]:
