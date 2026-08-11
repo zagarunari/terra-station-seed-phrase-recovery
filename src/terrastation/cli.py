@@ -42,3 +42,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def load_lines(path: str) -> List[str]:
+    with open(path, "r", encoding="utf-8") as handle:
+        return [line.strip() for line in handle if line.strip()]
+
+
+def load_wordlist(path: Optional[str]) -> Optional[List[str]]:
+    if path is None:
