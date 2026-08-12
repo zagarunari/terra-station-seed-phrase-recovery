@@ -56,3 +56,10 @@ class ScanReport:
             "invalid": self.invalid,
             "candidates": [
                 {
+                    "phrase": item.phrase,
+                    "word_count": item.word_count,
+                    "valid": item.valid,
+                    "checksum_ok": item.checksum_ok,
+                    "fingerprint": item.fingerprint,
+                    "issues": list(item.issues),
+                }
