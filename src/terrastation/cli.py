@@ -48,3 +48,9 @@ def load_lines(path: str) -> List[str]:
 
 def load_wordlist(path: Optional[str]) -> Optional[List[str]]:
     if path is None:
+        return None
+    return [word.strip() for word in load_lines(path) if word.strip()]
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = build_parser()
