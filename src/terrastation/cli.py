@@ -54,3 +54,9 @@ def load_wordlist(path: Optional[str]) -> Optional[List[str]]:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = build_parser()
+    args = parser.parse_args(argv)
+
+    phrases: List[str] = list(args.phrase)
+    if args.input_path:
+        phrases.extend(load_lines(args.input_path))
+
