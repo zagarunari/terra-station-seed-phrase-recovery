@@ -63,3 +63,9 @@ class ScanReport:
                     "fingerprint": item.fingerprint,
                     "issues": list(item.issues),
                 }
+                for item in self.candidates
+            ],
+        }
+
+
+def normalize_phrase(phrase: str) -> str:
