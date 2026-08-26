@@ -69,3 +69,10 @@ class ScanReport:
 
 
 def normalize_phrase(phrase: str) -> str:
+    """Collapse whitespace and lowercase a recovery phrase."""
+
+    return " ".join(phrase.strip().lower().split())
+
+
+def checksum_bits(word_count: int) -> int:
+    """Return the BIP39 checksum length in bits for a word count."""
