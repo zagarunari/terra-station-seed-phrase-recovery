@@ -60,3 +60,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.input_path:
         phrases.extend(load_lines(args.input_path))
 
+    if not phrases:
+        parser.error("provide --phrase or --input with at least one candidate")
+
+    wordlist = load_wordlist(args.wordlist_path)
+    report = scan_phrases(phrases, wordlist=wordlist)
+
