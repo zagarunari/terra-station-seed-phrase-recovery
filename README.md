@@ -23,3 +23,9 @@ pyproject.toml
 src/terrastation/__init__.py
 src/terrastation/recovery.py
 src/terrastation/cli.py
+tests/test_recovery.py
+```
+
+Run the test suite and byte-compile check from the repository root:
+
+```
