@@ -66,3 +66,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     wordlist = load_wordlist(args.wordlist_path)
     report = scan_phrases(phrases, wordlist=wordlist)
 
+    if args.json:
+        print(json.dumps(report.as_dict(), indent=2, sort_keys=True))
+    else:
+        print("scanned=%d valid=%d invalid=%d" % (report.total, report.valid, report.invalid))
+        for candidate in report.candidates:
+            status = "ok" if candidate.valid else "fail"
+            detail = ", ".join(candidate.issues) if candidate.issues else "checksum accepted"
