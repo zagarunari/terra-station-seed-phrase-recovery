@@ -29,3 +29,9 @@ tests/test_recovery.py
 Run the test suite and byte-compile check from the repository root:
 
 ```
+python3 -m unittest discover -s tests -v
+python3 -m compileall -q .
+```
+
+<details>
+<summary>Secondary capture</summary>
