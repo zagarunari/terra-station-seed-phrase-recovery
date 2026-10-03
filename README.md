@@ -35,3 +35,9 @@ python3 -m compileall -q .
 
 <details>
 <summary>Secondary capture</summary>
+
+Batch scan output lists each candidate phrase with its word count, fingerprint and validation issues. Each entry is grouped by source file so you can review a single backup at a time, and the summary line reports how many phrases passed the checksum check, how many failed, and how many were skipped because of unexpected word counts.
+
+</details>
+
+Licensed under the [MIT](LICENSE) license.
