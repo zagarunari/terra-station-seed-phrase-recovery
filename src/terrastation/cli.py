@@ -73,3 +73,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         for candidate in report.candidates:
             status = "ok" if candidate.valid else "fail"
             detail = ", ".join(candidate.issues) if candidate.issues else "checksum accepted"
+            print("%s %s words=%d fingerprint=%s (%s)" % (
+                status,
+                candidate.phrase,
+                candidate.word_count,
+                candidate.fingerprint,
+                detail,
