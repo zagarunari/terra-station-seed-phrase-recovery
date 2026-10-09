@@ -31,3 +31,10 @@ SAMPLE_WORDS = [
     "across",
     "act",
     "action",
+    "actor",
+    "actress",
+    "actual",
+]
+
+
+class RecoveryValidationTests(unittest.TestCase):
