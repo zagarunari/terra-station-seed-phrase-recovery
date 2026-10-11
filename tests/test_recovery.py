@@ -38,3 +38,10 @@ SAMPLE_WORDS = [
 
 
 class RecoveryValidationTests(unittest.TestCase):
+    def test_normalize_and_derive_fingerprint_is_stable(self):
+        raw = "  Abandon   Ability  ABLE  "
+        normalized = normalize_phrase(raw)
+        self.assertEqual(normalized, "abandon ability able")
+        self.assertEqual(derive_fingerprint(raw), derive_fingerprint(normalized))
+        self.assertEqual(len(derive_fingerprint(normalized)), 16)
+
