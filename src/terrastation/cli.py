@@ -79,3 +79,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 candidate.word_count,
                 candidate.fingerprint,
                 detail,
+            ))
+    return 0 if report.valid else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
