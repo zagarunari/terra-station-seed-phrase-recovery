@@ -76,3 +76,9 @@ def normalize_phrase(phrase: str) -> str:
 
 def checksum_bits(word_count: int) -> int:
     """Return the BIP39 checksum length in bits for a word count."""
+
+    if word_count not in VALID_WORD_COUNTS:
+        raise ValueError("unsupported word count: %d" % word_count)
+    return word_count // 3
+
+
