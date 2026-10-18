@@ -82,3 +82,10 @@ def checksum_bits(word_count: int) -> int:
     return word_count // 3
 
 
+def entropy_bits(word_count: int) -> int:
+    """Return the entropy length in bits for a word count."""
+
+    return word_count * 11 - checksum_bits(word_count)
+
+
+def _word_indices(words: Sequence[str], wordlist: Optional[Sequence[str]]) -> Optional[List[int]]:
