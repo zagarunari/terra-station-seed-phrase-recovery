@@ -89,3 +89,9 @@ def entropy_bits(word_count: int) -> int:
 
 
 def _word_indices(words: Sequence[str], wordlist: Optional[Sequence[str]]) -> Optional[List[int]]:
+    if wordlist is None:
+        return None
+    lookup = {word: index for index, word in enumerate(wordlist)}
+    indices: List[int] = []
+    for word in words:
+        if word not in lookup:
