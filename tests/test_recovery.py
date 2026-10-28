@@ -45,3 +45,9 @@ class RecoveryValidationTests(unittest.TestCase):
         self.assertEqual(derive_fingerprint(raw), derive_fingerprint(normalized))
         self.assertEqual(len(derive_fingerprint(normalized)), 16)
 
+    def test_validate_phrase_reports_word_count_and_shape_issues(self):
+        candidate = validate_phrase("abandon ability able")
+        self.assertFalse(candidate.valid)
+        self.assertEqual(candidate.word_count, 3)
+        self.assertTrue(any("word count" in issue for issue in candidate.issues))
+
