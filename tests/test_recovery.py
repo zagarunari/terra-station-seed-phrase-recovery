@@ -51,3 +51,10 @@ class RecoveryValidationTests(unittest.TestCase):
         self.assertEqual(candidate.word_count, 3)
         self.assertTrue(any("word count" in issue for issue in candidate.issues))
 
+    def test_checksum_layout_for_twelve_words(self):
+        self.assertEqual(checksum_bits(12), 4)
+        self.assertEqual(entropy_bits(12), 128)
+        with self.assertRaises(ValueError):
+            checksum_bits(13)
+
+    def test_scan_phrases_aggregates_valid_and_invalid(self):
