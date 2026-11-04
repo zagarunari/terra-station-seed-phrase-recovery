@@ -95,3 +95,10 @@ def _word_indices(words: Sequence[str], wordlist: Optional[Sequence[str]]) -> Op
     indices: List[int] = []
     for word in words:
         if word not in lookup:
+            return None
+        indices.append(lookup[word])
+    return indices
+
+
+def _checksum_from_indices(indices: Sequence[int], word_count: int) -> bool:
+    combined = 0
