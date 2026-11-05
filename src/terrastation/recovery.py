@@ -108,3 +108,10 @@ def _checksum_from_indices(indices: Sequence[int], word_count: int) -> bool:
     entropy_len = entropy_bits(word_count)
     entropy_value = combined >> checksum_bits(word_count)
     entropy_bytes = entropy_value.to_bytes(entropy_len // 8, "big")
+    digest = hashlib.sha256(entropy_bytes).digest()
+    expected = digest[0] >> (8 - checksum_bits(word_count))
+    actual = combined & ((1 << checksum_bits(word_count)) - 1)
+    return expected == actual
+
+
+def derive_fingerprint(phrase: str) -> str:
