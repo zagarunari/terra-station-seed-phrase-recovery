@@ -102,3 +102,9 @@ def _word_indices(words: Sequence[str], wordlist: Optional[Sequence[str]]) -> Op
 
 def _checksum_from_indices(indices: Sequence[int], word_count: int) -> bool:
     combined = 0
+    for index in indices:
+        combined = (combined << 11) | index
+    total_bits = word_count * 11
+    entropy_len = entropy_bits(word_count)
+    entropy_value = combined >> checksum_bits(word_count)
+    entropy_bytes = entropy_value.to_bytes(entropy_len // 8, "big")
