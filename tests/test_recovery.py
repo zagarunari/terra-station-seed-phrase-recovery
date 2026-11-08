@@ -58,3 +58,10 @@ class RecoveryValidationTests(unittest.TestCase):
             checksum_bits(13)
 
     def test_scan_phrases_aggregates_valid_and_invalid(self):
+        valid_phrase = " ".join(["abandon"] * 12)
+        report = scan_phrases([valid_phrase, "abandon ability able"])
+        self.assertEqual(report.total, 2)
+        self.assertEqual(report.valid, 1)
+        self.assertEqual(report.invalid, 1)
+        self.assertEqual(report.valid_phrases(), [valid_phrase])
+
