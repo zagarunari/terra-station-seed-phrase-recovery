@@ -115,3 +115,9 @@ def _checksum_from_indices(indices: Sequence[int], word_count: int) -> bool:
 
 
 def derive_fingerprint(phrase: str) -> str:
+    """Return a short deterministic fingerprint for a normalized phrase."""
+
+    digest = hashlib.sha256(normalize_phrase(phrase).encode("utf-8")).hexdigest()
+    return digest[:16]
+
+
