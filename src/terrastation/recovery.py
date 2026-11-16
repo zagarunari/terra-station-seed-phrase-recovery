@@ -121,3 +121,10 @@ def derive_fingerprint(phrase: str) -> str:
     return digest[:16]
 
 
+def validate_phrase(
+    phrase: str,
+    wordlist: Optional[Sequence[str]] = None,
+) -> RecoveryCandidate:
+    """Validate a recovery phrase and return a structured candidate."""
+
+    normalized = normalize_phrase(phrase)
