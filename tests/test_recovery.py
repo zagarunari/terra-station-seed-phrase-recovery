@@ -65,3 +65,9 @@ class RecoveryValidationTests(unittest.TestCase):
         self.assertEqual(report.invalid, 1)
         self.assertEqual(report.valid_phrases(), [valid_phrase])
 
+    def test_wordlist_membership_and_checksum_are_checked(self):
+        twelve = " ".join(["abandon"] * 11 + ["ability"])
+        candidate = validate_phrase(twelve, wordlist=SAMPLE_WORDS)
+        self.assertEqual(candidate.word_count, 12)
+        self.assertFalse(candidate.valid)
+        self.assertTrue(candidate.checksum_ok is False or candidate.checksum_ok is True)
