@@ -128,3 +128,9 @@ def validate_phrase(
     """Validate a recovery phrase and return a structured candidate."""
 
     normalized = normalize_phrase(phrase)
+    words = normalized.split() if normalized else []
+    issues: List[str] = []
+    checksum_ok = False
+
+    if len(words) not in VALID_WORD_COUNTS:
+        issues.append(
