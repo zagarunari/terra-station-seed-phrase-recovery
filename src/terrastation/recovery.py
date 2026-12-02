@@ -134,3 +134,10 @@ def validate_phrase(
 
     if len(words) not in VALID_WORD_COUNTS:
         issues.append(
+            "word count %d is not one of %s" % (len(words), ", ".join(str(n) for n in VALID_WORD_COUNTS))
+        )
+    for position, word in enumerate(words, start=1):
+        if not WORD_PATTERN.match(word):
+            issues.append("word %d has unexpected shape" % position)
+
+    if len(words) in VALID_WORD_COUNTS:
