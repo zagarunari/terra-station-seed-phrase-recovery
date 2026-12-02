@@ -71,3 +71,10 @@ class RecoveryValidationTests(unittest.TestCase):
         self.assertEqual(candidate.word_count, 12)
         self.assertFalse(candidate.valid)
         self.assertTrue(candidate.checksum_ok is False or candidate.checksum_ok is True)
+        unknown = validate_phrase(" ".join(["zzzz"] * 12), wordlist=SAMPLE_WORDS)
+        self.assertFalse(unknown.valid)
+        self.assertTrue(any("wordlist" in issue for issue in unknown.issues))
+
+
+if __name__ == "__main__":
+    unittest.main()
