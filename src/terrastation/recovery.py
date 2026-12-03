@@ -141,3 +141,9 @@ def validate_phrase(
             issues.append("word %d has unexpected shape" % position)
 
     if len(words) in VALID_WORD_COUNTS:
+        if wordlist is not None:
+            indices = _word_indices(words, wordlist)
+            if indices is None:
+                issues.append("phrase contains words outside the supplied wordlist")
+            else:
+                checksum_ok = _checksum_from_indices(indices, len(words))
