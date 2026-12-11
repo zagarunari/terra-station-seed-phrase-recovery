@@ -147,3 +147,10 @@ def validate_phrase(
                 issues.append("phrase contains words outside the supplied wordlist")
             else:
                 checksum_ok = _checksum_from_indices(indices, len(words))
+                if not checksum_ok:
+                    issues.append("checksum does not match the BIP39 layout")
+        else:
+            checksum_ok = True
+
+    valid = not issues
+    return RecoveryCandidate(
