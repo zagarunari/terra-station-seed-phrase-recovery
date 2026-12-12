@@ -154,3 +154,9 @@ def validate_phrase(
 
     valid = not issues
     return RecoveryCandidate(
+        phrase=normalized,
+        word_count=len(words),
+        valid=valid,
+        checksum_ok=checksum_ok,
+        fingerprint=derive_fingerprint(normalized),
+        issues=tuple(issues),
