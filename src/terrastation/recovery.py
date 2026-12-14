@@ -160,3 +160,10 @@ def validate_phrase(
         checksum_ok=checksum_ok,
         fingerprint=derive_fingerprint(normalized),
         issues=tuple(issues),
+    )
+
+
+def scan_phrases(
+    phrases: Iterable[str],
+    wordlist: Optional[Sequence[str]] = None,
+) -> ScanReport:
