@@ -167,3 +167,9 @@ def scan_phrases(
     phrases: Iterable[str],
     wordlist: Optional[Sequence[str]] = None,
 ) -> ScanReport:
+    """Validate many candidate phrases and aggregate the outcomes."""
+
+    report = ScanReport()
+    for phrase in phrases:
+        report.add(validate_phrase(phrase, wordlist=wordlist))
+    return report
